@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>ejercicio 2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>Inicio de Sesión</h2>
+
+        <form action="/login" method="post">
+
+            <input type="text"
+                   name="usuario"
+                   placeholder="Usuario"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Contraseña"
+                   required>
+
+            <button type="submit">
+                Ingresar
+            </button>
+
+        </form>
+
+        {% if mensaje %}
+
+        <h3>{{ mensaje }}</h3>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/">
+            volver
+        </a>
+
+    </div>
+
+</body>
+
+</html>

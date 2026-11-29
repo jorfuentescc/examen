@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>ejercicio 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>Cálculo de compras</h2>
+
+        <form action="/calcular" method="post">
+
+            <input type="text"
+                   name="nombre"
+                   placeholder="Nombre"
+                   required>
+
+            <input type="number"
+                   name="edad"
+                   placeholder="Edad"
+                   required>
+
+            <input type="number"
+                   name="tarros"
+                   placeholder="Cantidad de tarros de pintura"
+                   required>
+
+            <button type="submit">
+                Calcular
+            </button>
+
+        </form>
+
+        {% if nombre %}
+
+        <p>Nombre del Cliente: {{ nombre }}</p>
+
+        <p>Total sin descuento: ${{ total }}</p>
+
+        <p>El descuento es: ${{ total - total_pagar }}</p>
+
+        <p>Total a pagar: ${{ total_pagar }}</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/">
+            volver
+        </a>
+
+    </div>
+
+</body>
+
+</html>
